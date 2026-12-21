@@ -1,0 +1,12 @@
+@startuml
+class AuthController { login() }
+class AuthMiddleware { authenticate(); authorize() }
+class UserModel { findOne(); accountStatus }
+class PasswordService { compare() }
+class TokenService { sign(); verify() }
+AuthController --> UserModel
+AuthController --> PasswordService
+AuthController --> TokenService
+AuthMiddleware --> UserModel
+AuthMiddleware --> TokenService
+@enduml

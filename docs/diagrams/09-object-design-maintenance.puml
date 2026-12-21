@@ -1,0 +1,9 @@
+@startuml
+class RequestRoutes
+class RequestService { transitionRequest(); assignRequest() }
+class MaintenanceRequestModel
+class AuditService { audit() }
+RequestRoutes --> RequestService
+RequestService --> MaintenanceRequestModel
+RequestService --> AuditService
+@enduml

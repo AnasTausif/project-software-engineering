@@ -1,0 +1,9 @@
+@startuml
+node "Client Browser" { artifact "React SPA" }
+node "Web host" { artifact "Static client build" }
+node "Node.js host" { component "Express API" }
+database "MongoDB" as mongo
+"Client Browser" --> "Web host" : HTTPS
+"Client Browser" --> "Node.js host" : REST/HTTPS
+"Node.js host" --> mongo : TLS connection
+@enduml

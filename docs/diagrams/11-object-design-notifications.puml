@@ -1,0 +1,9 @@
+@startuml
+class NotificationService { notifyAssignment(); notifyStatusChange() }
+class NotificationModel
+class RequestService
+class WorkOrderService
+RequestService --> NotificationService
+WorkOrderService --> NotificationService
+NotificationService --> NotificationModel
+@enduml

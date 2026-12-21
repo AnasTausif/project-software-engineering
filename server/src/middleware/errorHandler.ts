@@ -1,0 +1,1 @@
+import type {ErrorRequestHandler} from 'express';import {AppError} from '../utils/AppError.js';export const errorHandler:ErrorRequestHandler=(error,_req,res,_next)=>{const safe=error instanceof AppError?error:new AppError(500,'An unexpected error occurred');res.status(safe.statusCode).json({success:false,message:safe.message,errors:safe.details??[]})};

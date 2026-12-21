@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+actor Reporter
+actor Technician
+actor "Facility Manager" as Manager
+actor Administrator
+rectangle FacilityFlow { usecase "Sign in" as login; usecase "Submit request" as submit; usecase "View request status" as view; usecase "Assign technician" as assign; usecase "Update work status" as work; usecase "View analytics" as analytics; usecase "Manage users" as users }
+Reporter --> login
+Reporter --> submit
+Reporter --> view
+Technician --> login
+Technician --> work
+Manager --> assign
+Manager --> analytics
+Administrator --> users
+Administrator --> analytics
+@enduml

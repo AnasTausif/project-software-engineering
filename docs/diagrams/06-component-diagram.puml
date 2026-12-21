@@ -1,0 +1,14 @@
+@startuml
+component "React SPA" as client
+component "Express REST API" as api
+component "Authentication middleware" as auth
+component "Request service" as request
+component "Audit service" as audit
+database MongoDB
+client --> api : HTTPS/JSON
+api --> auth
+api --> request
+request --> audit
+request --> MongoDB
+audit --> MongoDB
+@enduml

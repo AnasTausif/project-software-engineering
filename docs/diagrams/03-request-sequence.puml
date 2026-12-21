@@ -1,0 +1,22 @@
+@startuml
+actor Reporter
+participant "React SPA" as UI
+participant "Express API" as API
+participant "Auth middleware" as Auth
+participant "Request service" as Service
+database MongoDB
+Reporter -> UI: Submit maintenance request
+UI -> API: POST /api/requests (Bearer JWT)
+API -> Auth: verify JWT and role
+Auth --> API: Reporter identity
+API -> Service: validate + create request
+Service -> MongoDB: save MaintenanceRequest
+Service -> MongoDB: save AuditLog
+API --> UI: 201 reference number
+actor "Facility Manager" as Manager
+Manager -> UI: Assign technician
+UI -> API: POST /requests/:id/assign
+API -> Auth: verify manager role
+API -> Service: assign + audit
+Service -> MongoDB: update request and audit record
+@enduml

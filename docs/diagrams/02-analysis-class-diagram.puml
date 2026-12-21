@@ -1,0 +1,21 @@
+@startuml
+class User { name; email; role; accountStatus }
+class MaintenanceRequest { referenceNumber; status; priority; dueAt }
+class WorkOrder { referenceNumber; status; scheduledStart }
+class Asset { assetCode; name; status }
+class Location { displayName }
+class Facility { name }
+class Category { name }
+class Comment
+class Notification
+class Feedback { rating; comment }
+class AuditLog { action; metadata }
+User "1" -- "*" MaintenanceRequest : reports
+User "0..1" -- "*" MaintenanceRequest : assigned
+MaintenanceRequest "1" -- "0..1" WorkOrder
+MaintenanceRequest "*" -- "1" Category
+MaintenanceRequest "*" -- "1" Location
+Location "*" -- "1" Facility
+MaintenanceRequest "1" -- "*" AuditLog
+MaintenanceRequest "1" -- "0..1" Feedback
+@enduml

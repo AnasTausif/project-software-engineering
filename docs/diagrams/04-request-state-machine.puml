@@ -1,0 +1,15 @@
+@startuml
+[*] --> Submitted
+Submitted --> Triaged
+Triaged --> Assigned
+Assigned --> "In Progress"
+"In Progress" --> "On Hold"
+"In Progress" --> "Awaiting Parts"
+"On Hold" --> "In Progress"
+"Awaiting Parts" --> "In Progress"
+"In Progress" --> Resolved
+Resolved --> Closed
+Resolved --> Reopened
+Reopened --> Assigned
+Reopened --> "In Progress"
+@enduml

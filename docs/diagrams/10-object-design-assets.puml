@@ -1,0 +1,11 @@
+@startuml
+class AssetController
+class AssetService
+class AssetModel
+class LocationModel
+class FacilityModel
+AssetController --> AssetService
+AssetService --> AssetModel
+AssetService --> LocationModel
+LocationModel --> FacilityModel
+@enduml

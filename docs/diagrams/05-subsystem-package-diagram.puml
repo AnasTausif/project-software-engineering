@@ -1,0 +1,19 @@
+@startuml
+package "UI/Web Client" as ui
+package "Authentication & User Management" as auth
+package "Request Management" as request
+package "Work Order Management" as work
+package "Asset & Facility Management" as assets
+package "Notification Management" as notify
+package "Analytics & Reporting" as analytics
+package "Audit Management" as audit
+ui --> auth
+ui --> request
+ui --> work
+ui --> assets
+ui --> analytics
+request --> audit
+work --> notify
+request --> notify
+analytics --> request
+@enduml

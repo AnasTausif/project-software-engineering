@@ -1,0 +1,1 @@
+import {AuditLog} from '../models/AuditLog.js';export const audit=(actor:string,action:string,entityType:string,entityId:string,reference:string,metadata:Record<string,unknown>={})=>AuditLog.create({actor,action,entityType,entityId,reference,metadata});
